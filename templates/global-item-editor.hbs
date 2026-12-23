@@ -13,7 +13,7 @@
       </div>
 
       <div class="qie-toolbar-actions">
-        <button type="button" data-action="toggleFilters" data-tooltip="{{localize 'QIE.Filters.Title'}}">
+        <button type="button" class="{{#if filtersOpen}}active{{/if}}" data-action="toggleFilters" data-tooltip="{{localize 'QIE.Filters.Title'}}">
           <i class="fas fa-filter"></i>
         </button>
         <button type="button" data-action="expandAll" data-tooltip="{{localize 'QIE.Action.ExpandAll'}}">
@@ -46,7 +46,7 @@
       </label>
 
       <div class="qie-filter-field qie-filter-range">
-        <span>{{localize "QIE.Filters.Weight"}}</span>
+        <span>{{localize "QIE.Filters.Weight" unit=weightUnit}}</span>
         <div class="qie-range-inputs">
           <input
             type="number"

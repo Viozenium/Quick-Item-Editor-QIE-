@@ -220,7 +220,7 @@ button.qie-global-edit>i {
 
 .qie-global-item-editor {
   --qie-w-rarity: 130px;
-  --qie-w-weight: 70px;
+  --qie-w-weight: 84px;
   --qie-w-price: 140px;
   --qie-w-actions: 62px;
 }
@@ -247,6 +247,14 @@ button.qie-global-edit>i {
   border-radius: 3px;
 }
 
+/*  Oggetto dentro un contenitore, mostrato sotto di esso. */
+
+.qie-global-item-editor .qie-contained-icon {
+  flex: 0 0 auto;
+  font-size: var(--font-size-11, 11px);
+  opacity: 0.5;
+}
+
 .qie-global-item-editor .qie-item-name {
   flex: 1 1 auto;
   min-width: 80px;
@@ -262,6 +270,20 @@ button.qie-global-edit>i {
 .qie-global-item-editor .qie-item-weight {
   flex: 0 0 var(--qie-w-weight);
   width: var(--qie-w-weight);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.qie-global-item-editor .qie-weight-value {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.qie-global-item-editor .qie-weight-unit {
+  flex: 0 0 18px;
+  font-size: var(--font-size-11, 11px);
+  opacity: 0.7;
 }
 
 .qie-global-item-editor .qie-item-price {
@@ -302,10 +324,15 @@ button.qie-global-edit>i {
   font-size: var(--font-size-11, 11px);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  opacity: 0.65;
   /* Canvas segue lo schema chiaro/scuro del client se Foundry non espone la variabile. */
   background: var(--color-bg, Canvas);
   border-bottom: 1px solid var(--color-border-light-tertiary, #7a7971);
+}
+
+/*  L'opacità va sulle etichette e non sull'intestazione, altrimenti le righe che scorrono sotto si vedono attraverso lo sfondo. */
+
+.qie-global-item-editor .qie-columns>span {
+  opacity: 0.65;
 }
 
 .qie-global-item-editor .qie-col-name {
@@ -344,12 +371,14 @@ button.qie-global-edit>i {
   box-shadow: none;
 }
 
-.qie-global-item-editor .qie-field.qie-saved {
+.qie-global-item-editor .qie-field.qie-saved,
+.qie-global-item-editor .qie-description-row prose-mirror.qie-saved {
   border-color: #4caf50;
   background: rgba(76, 175, 80, 0.18);
 }
 
-.qie-global-item-editor .qie-field.qie-save-error {
+.qie-global-item-editor .qie-field.qie-save-error,
+.qie-global-item-editor .qie-description-row prose-mirror.qie-save-error {
   border-color: #e53935;
   background: rgba(229, 57, 53, 0.2);
 }
@@ -383,32 +412,40 @@ button.qie-global-edit>i {
 }
 
 .qie-global-item-editor .qie-description-row prose-mirror {
-  display: block;
+  display: flex;
+  flex-direction: column;
   padding: 6px;
   border: 1px solid var(--color-border-light-tertiary, #7a7971);
   border-radius: 4px;
   background: rgba(127, 127, 127, 0.08);
 }
 
-/*  Fuori da una scheda l'editor non riceve un'altezza dal contenitore, senza un minimo esplicito l'area di testo resta collassata e si vede solo la barra dei menu, come se quello che si scrive sparisse. */
+/*  Fuori da una scheda l'editor non riceve un'altezza dal contenitore, senza un minimo esplicito l'area di testo resta collassata e si vede solo la barra dei menu, come se quello che si scrive sparisse.
+La struttura interna di prose-mirror cambia tra le versioni di Foundry, quindi invece di puntare a una classe precisa si fa crescere qualunque contenitore dell'area editabile, senza toccare la barra dei menu e il testo. */
 
-.qie-global-item-editor .qie-description-row prose-mirror .editor {
-  display: flex;
-  flex-direction: column;
-  min-height: 200px;
+.qie-global-item-editor .qie-description-row prose-mirror menu {
+  flex: 0 0 auto;
 }
 
-.qie-global-item-editor .qie-description-row prose-mirror .editor-content {
+.qie-global-item-editor .qie-description-row prose-mirror :has(.ProseMirror) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 160px;
+}
+
+/*  .ProseMirror e' la classe applicata dalla libreria all'area editabile, l'unico aggancio stabile a prescindere dai wrapper di Foundry.
+Canvas/CanvasText garantiscono il contrasto e seguono lo schema chiaro/scuro del client. */
+
+.qie-global-item-editor .qie-description-row prose-mirror .ProseMirror {
   flex: 1 1 auto;
   min-height: 160px;
   max-height: 320px;
   overflow-y: auto;
-  color: var(--color-text-primary, currentColor);
-}
-
-.qie-global-item-editor .qie-description-row prose-mirror .ProseMirror {
-  min-height: 160px;
-  padding: 4px;
+  padding: 6px;
+  border-radius: 3px;
+  background: Canvas;
+  color: CanvasText;
 }
 
 .qie-global-item-editor .qie-toolbar-actions {
@@ -423,6 +460,15 @@ button.qie-global-edit>i {
   height: 28px;
   line-height: 1;
   padding: 0;
+}
+
+.qie-global-item-editor .qie-toolbar-actions button.active,
+.qie-global-item-editor .qie-toolbar-actions button.qie-filtering {
+  border-color: var(--color-border-highlight, #ff6400);
+}
+
+.qie-global-item-editor .qie-toolbar-actions button.qie-filtering {
+  color: var(--color-border-highlight, #ff6400);
 }
 
 .qie-global-item-editor .qie-empty {

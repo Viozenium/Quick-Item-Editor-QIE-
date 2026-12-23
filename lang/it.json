@@ -22,7 +22,7 @@
   "QIE.Filters.Title": "Filtri",
   "QIE.Filters.Description": "Descrizione",
   "QIE.Filters.Rarity": "Rarità",
-  "QIE.Filters.Weight": "Peso",
+  "QIE.Filters.Weight": "Peso (in {unit})",
   "QIE.Filters.Price": "Prezzo (in mo)",
   "QIE.Filters.Min": "min",
   "QIE.Filters.Max": "max",
@@ -36,5 +36,6 @@
   "QIE.Action.OpenSheet": "Apri la scheda",
 
   "QIE.Notify.GMOnly": "Solo il Game Master può usare l'editor globale degli oggetti.",
-  "QIE.Notify.SaveFailed": "Salvataggio di \"{name}\" non riuscito."
+  "QIE.Notify.SaveFailed": "Salvataggio di \"{name}\" non riuscito.",
+  "QIE.Notify.DescriptionConflict": "La descrizione di \"{name}\" è stata modificata anche altrove: il testo che stai scrivendo qui la sostituirà."
 }

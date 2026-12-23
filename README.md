@@ -25,6 +25,27 @@ MIT - vedi [LICENSE](LICENSE).
 
 ## Changelog
 
+### 0.4.3 - Correzioni su salvataggio, contenitori e compatibilità dnd5e 6
+
+- Rarità compatibile con dnd5e 6.x, dove il campo salvato è `system.rarities`: si può assegnare a un oggetto che non ne ha, togliere, e gli oggetti con più rarità mostrano la combinazione. Resta compatibile con dnd5e 5.x.
+- Peso letto e scritto nell'unità dell'oggetto, mostrata accanto al valore. Il filtro sul peso converte tutto nell'unità del mondo.
+- Gli oggetti non identificati mostrano e modificano il nome vero, non quello fittizio. La ricerca li trova con entrambi.
+- Gli oggetti dentro i contenitori compaiono sotto il proprio contenitore, prima mancavano dall'elenco.
+- Un campo svuotato o incompleto non viene più salvato come 0 mentre si scrive, e il titolo cancellato non ricompare sotto le dita. Alla conferma il campo mostra sempre il valore salvato.
+- La rotella del mouse non modifica più pesi e prezzi mentre si scorre l'elenco.
+- Descrizione: salvati anche a capo, grassetto e gli altri comandi della barra, nessuna modifica persa chiudendo la riga o la finestra, avviso se il testo viene cambiato anche altrove. L'editor si apre già pronto per scrivere.
+- Il segnale verde compare solo se la modifica è stata davvero salvata, e ora anche sulla descrizione.
+- Con un filtro attivo la riga in modifica resta visibile finché non se ne esce, e le cartelle chiuse a mano restano chiuse.
+- Gli oggetti di attori e compendi non ridisegnano più la finestra, che si aggiorna invece quando un oggetto cambia cartella. Il ridisegno aspetta che si finisca di scrivere.
+- Ricerca nelle descrizioni: riconosciute le entità HTML e le parole formattate a metà.
+- Intestazione delle colonne opaca, pulsante dei filtri evidenziato quando ce ne sono di attivi.
+
+### 0.4.2 - Area di scrittura della descrizione
+
+- L'altezza dell'editor non dipende piu dai nomi delle classi interne di prose-mirror, che cambiano tra le versioni di Foundry: cresce qualunque discendente che non sia la barra dei menu. Con il solo fix della 0.4.1 l'area di testo restava alta pochi pixel.
+- L'area editabile e agganciata alla classe .ProseMirror, applicata dalla libreria stessa e quindi stabile a prescindere dai wrapper.
+- Fondo con contrasto garantito sull'area editabile, cosi il testo non si confonde con il canvas di gioco che traspare dietro la finestra.
+
 ### 0.4.1 - Leggibilita dei menu a tendina e dell'editor di descrizione
 
 - Le voci dei menu a tendina non sono piu bianche su bianco: con lo sfondo del select trasparente il browser disegnava la tendina in bianco, mentre il testo ereditava il colore chiaro del tema.

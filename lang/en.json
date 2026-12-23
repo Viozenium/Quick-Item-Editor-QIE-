@@ -22,7 +22,7 @@
   "QIE.Filters.Title": "Filters",
   "QIE.Filters.Description": "Description",
   "QIE.Filters.Rarity": "Rarity",
-  "QIE.Filters.Weight": "Weight",
+  "QIE.Filters.Weight": "Weight (in {unit})",
   "QIE.Filters.Price": "Price (in gp)",
   "QIE.Filters.Min": "min",
   "QIE.Filters.Max": "max",
@@ -36,5 +36,6 @@
   "QIE.Action.OpenSheet": "Open the sheet",
 
   "QIE.Notify.GMOnly": "Only the Game Master can use the global item editor.",
-  "QIE.Notify.SaveFailed": "Could not save \"{name}\"."
+  "QIE.Notify.SaveFailed": "Could not save \"{name}\".",
+  "QIE.Notify.DescriptionConflict": "The description of \"{name}\" was also changed elsewhere: the text you are writing here will replace it."
 }

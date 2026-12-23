@@ -1,9 +1,11 @@
 <li
   class="qie-node qie-item"
   data-item-id="{{id}}"
-  data-uuid="{{uuid}}"
   style="--qie-depth: {{depth}}"
 >
+  {{#if contained}}
+  <i class="fas fa-turn-up fa-rotate-90 qie-contained-icon"></i>
+  {{/if}}
   <img
     class="qie-item-img"
     src="{{img}}"
@@ -22,6 +24,9 @@
 
   {{#if canRarity}}
   <select class="qie-field qie-item-rarity" data-field="rarity">
+    {{#if extraRarity}}
+    <option class="qie-extra-option" value="{{extraRarity.value}}" selected>{{extraRarity.label}}</option>
+    {{/if}}
     {{selectOptions @root.rarities selected=rarity valueAttr="value" labelAttr="label" blank=""}}
   </select>
   {{else}}
@@ -29,14 +34,17 @@
   {{/if}}
 
   {{#if canWeight}}
-  <input
-    class="qie-field qie-item-weight"
-    type="number"
-    step="any"
-    min="0"
-    data-field="weight"
-    value="{{weightValue}}"
-  />
+  <span class="qie-item-weight">
+    <input
+      class="qie-field qie-weight-value"
+      type="number"
+      step="any"
+      min="0"
+      data-field="weight"
+      value="{{weight}}"
+    />
+    <span class="qie-weight-unit">{{weightLabel}}</span>
+  </span>
   {{else}}
   <span class="qie-cell qie-item-weight"></span>
   {{/if}}
@@ -49,9 +57,12 @@
       step="any"
       min="0"
       data-field="price"
-      value="{{priceValue}}"
+      value="{{price}}"
     />
     <select class="qie-field qie-price-denomination" data-field="denomination">
+      {{#if extraDenomination}}
+      <option class="qie-extra-option" value="{{extraDenomination.value}}" selected>{{extraDenomination.label}}</option>
+      {{/if}}
       {{selectOptions @root.currencies selected=denomination valueAttr="value" labelAttr="label"}}
     </select>
   </span>
